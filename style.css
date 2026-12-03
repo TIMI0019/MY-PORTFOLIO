@@ -676,41 +676,129 @@ ul {
 }
 
 /* ==========================================================================
-   Projects Section (Intentional Empty State)
+   Projects Section
    ========================================================================== */
 
-.projects-empty-state {
+.projects-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: center;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 2rem 1.5rem;
+  overflow: hidden;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.empty-illustration {
-  display: flex;
-  justify-content: center;
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  background-color: var(--bg-card-hover);
 }
 
-.blueprint-window {
+.project-card-upcoming {
+  border-style: dashed;
+  background-color: rgba(23, 35, 56, 0.55);
+}
+
+.project-card-upcoming:hover {
+  background-color: rgba(23, 35, 56, 0.8);
+}
+
+.project-preview {
+  padding: 1.5rem;
+  background: linear-gradient(165deg, rgba(56, 189, 248, 0.08) 0%, rgba(11, 17, 32, 0.9) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.todo-mockup,
+.linkup-mockup {
   width: 100%;
-  max-width: 21rem;
+  max-width: 24rem;
+  margin-inline: auto;
   border-radius: var(--radius-md);
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
-.blueprint-topbar {
+.linkup-mockup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.linkup-mockup-title {
+  width: 58%;
+  height: 0.5rem;
+  border-radius: 4px;
+  background-color: rgba(241, 245, 249, 0.3);
+}
+
+.linkup-choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.linkup-choice {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.375rem;
+  background-color: rgba(23, 35, 56, 0.7);
+  border: 1px solid var(--border-subtle);
+}
+
+.linkup-choice.is-selected {
+  border-color: rgba(56, 189, 248, 0.45);
+  background-color: rgba(56, 189, 248, 0.09);
+}
+
+.linkup-choice-bar {
+  display: block;
+  width: 78%;
+  height: 0.4375rem;
+  border-radius: 4px;
+  background-color: rgba(56, 189, 248, 0.5);
+}
+
+.linkup-choice-bar.short {
+  width: 64%;
+  background-color: rgba(148, 163, 184, 0.28);
+}
+
+.linkup-poll-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(23, 35, 56, 0.9);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.linkup-poll-fill {
+  display: block;
+  width: 68%;
+  height: 100%;
+  background-color: var(--accent-primary);
+  opacity: 0.75;
+}
+
+.todo-mockup-header {
   display: flex;
   align-items: center;
   gap: 0.375rem;
   padding: 0.625rem 0.875rem;
   border-bottom: 1px solid var(--border-subtle);
-  background-color: rgba(17, 27, 46, 0.7);
+  background-color: rgba(17, 27, 46, 0.75);
 }
 
 .blueprint-dot {
@@ -720,75 +808,93 @@ ul {
   background-color: rgba(148, 163, 184, 0.35);
 }
 
-.blueprint-body {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 0.875rem;
+.todo-mockup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
   padding: 1rem;
 }
 
-.blueprint-sidebar {
+.todo-mockup-item {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  background-color: rgba(23, 35, 56, 0.7);
+  border: 1px solid var(--border-subtle);
 }
 
-.blueprint-line {
+.todo-check {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.25rem;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  flex-shrink: 0;
+}
+
+.todo-mockup-item.is-done .todo-check {
+  border-color: var(--accent-primary);
+  background-color: rgba(56, 189, 248, 0.25);
+}
+
+.todo-bar {
   display: block;
   height: 0.4375rem;
   border-radius: 4px;
-  background-color: rgba(148, 163, 184, 0.16);
+  background-color: rgba(148, 163, 184, 0.28);
 }
 
-.blueprint-line.short {
-  width: 65%;
-  background-color: rgba(56, 189, 248, 0.35);
+.todo-bar.wide {
+  width: 72%;
+  background-color: rgba(56, 189, 248, 0.45);
 }
 
-.blueprint-line.medium {
-  width: 82%;
+.todo-bar.medium {
+  width: 56%;
 }
 
-.blueprint-canvas {
+.todo-bar.short {
+  width: 42%;
+}
+
+.project-body {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  flex: 1;
+  padding: 1.5rem;
 }
 
-.blueprint-block {
-  height: 2.5rem;
-  border-radius: 0.375rem;
-  border: 1px dashed rgba(148, 163, 184, 0.24);
-  background-color: rgba(23, 35, 56, 0.55);
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+  margin-bottom: 0.5rem;
 }
 
-.blueprint-block.accent {
-  height: 3.25rem;
-  border-color: rgba(56, 189, 248, 0.35);
-  background-color: rgba(56, 189, 248, 0.06);
-}
-
-.blueprint-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.625rem;
-}
-
-.empty-content {
-  max-width: 34rem;
-}
-
-.empty-title {
+.project-title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.625rem;
 }
 
-.empty-description {
+.project-description {
   color: var(--text-secondary);
+  font-size: 0.96875rem;
+  line-height: 1.6;
   margin-bottom: 1.5rem;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
 }
 
 /* ==========================================================================
@@ -1040,8 +1146,8 @@ ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .projects-empty-state {
-    padding: 2.5rem;
+  .project-body {
+    padding: 1.75rem;
   }
 }
 
@@ -1101,10 +1207,9 @@ ul {
     gap: 3rem;
   }
 
-  .projects-empty-state {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 3rem;
-    padding: 3rem;
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
   }
 
   .contact-layout {

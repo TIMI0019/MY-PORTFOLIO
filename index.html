@@ -294,7 +294,7 @@
         </div>
       </section>
 
-      <!-- Projects Section (Honest Empty State) -->
+      <!-- Projects Section -->
       <section
         class="section section-alt"
         id="projects"
@@ -304,54 +304,122 @@
           <div class="section-header reveal">
             <p class="section-kicker">03. Portfolio</p>
             <h2 class="section-title" id="projects-heading">Projects</h2>
+            <p class="section-subtitle">
+              Selected work I have built and deployed as I continue growing my
+              software and web development skills.
+            </p>
           </div>
 
           <!--
-            HOW TO ADD REAL PROJECTS LATER:
-            Replace or place cards above/inside a <div class="projects-grid"> container.
-            Each project can use an <article class="project-card"> with title,
-            short description, technologies used, and live/GitHub links.
+            HOW TO ADD MORE REAL PROJECTS LATER:
+            Copy an <article class="project-card reveal"> block inside .projects-grid.
           -->
-          <div class="projects-empty-state reveal">
-            <div class="empty-illustration" aria-hidden="true">
-              <div class="blueprint-window">
-                <div class="blueprint-topbar">
-                  <span class="blueprint-dot"></span>
-                  <span class="blueprint-dot"></span>
-                  <span class="blueprint-dot"></span>
-                </div>
-                <div class="blueprint-body">
-                  <div class="blueprint-sidebar">
-                    <span class="blueprint-line short"></span>
-                    <span class="blueprint-line"></span>
-                    <span class="blueprint-line medium"></span>
+          <div class="projects-grid">
+            <article class="project-card reveal">
+              <div class="project-preview" aria-hidden="true">
+                <div class="linkup-mockup">
+                  <div class="todo-mockup-header">
+                    <span class="blueprint-dot"></span>
+                    <span class="blueprint-dot"></span>
+                    <span class="blueprint-dot"></span>
                   </div>
-                  <div class="blueprint-canvas">
-                    <div class="blueprint-block accent"></div>
-                    <div class="blueprint-row">
-                      <div class="blueprint-block"></div>
-                      <div class="blueprint-block"></div>
+                  <div class="linkup-mockup-body">
+                    <div class="linkup-mockup-title"></div>
+                    <div class="linkup-choice-row">
+                      <div class="linkup-choice is-selected">
+                        <span class="linkup-choice-bar"></span>
+                      </div>
+                      <div class="linkup-choice">
+                        <span class="linkup-choice-bar short"></span>
+                      </div>
+                    </div>
+                    <div class="linkup-poll-track">
+                      <span class="linkup-poll-fill"></span>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="empty-content">
-              <h3 class="empty-title">Projects Coming Soon</h3>
-              <p class="empty-description">
-                I’m currently building and improving my development projects.
-                Check back soon to see what I’m working on.
-              </p>
-              <a
-                href="https://github.com/TIMI0019"
-                class="btn btn-secondary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Follow My GitHub
-              </a>
-            </div>
+              <div class="project-body">
+                <p class="project-meta">
+                  <span>Full-Stack Web App</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Live on Render</span>
+                </p>
+
+                <h3 class="project-title">LinkUp</h3>
+
+                <p class="project-description">
+                  An interactive social discovery and entertainment web app
+                  featuring personality quizzes, This or That games, public
+                  polls, trivia challenges, shareable results, and user
+                  dashboards.
+                </p>
+
+                <div class="project-actions">
+                  <a
+                    href="https://link-up-app-vajv.onrender.com/"
+                    class="btn btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Live App
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-preview" aria-hidden="true">
+                <div class="todo-mockup">
+                  <div class="todo-mockup-header">
+                    <span class="blueprint-dot"></span>
+                    <span class="blueprint-dot"></span>
+                    <span class="blueprint-dot"></span>
+                  </div>
+                  <div class="todo-mockup-list">
+                    <div class="todo-mockup-item is-done">
+                      <span class="todo-check"></span>
+                      <span class="todo-bar wide"></span>
+                    </div>
+                    <div class="todo-mockup-item">
+                      <span class="todo-check"></span>
+                      <span class="todo-bar medium"></span>
+                    </div>
+                    <div class="todo-mockup-item">
+                      <span class="todo-check"></span>
+                      <span class="todo-bar short"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <p class="project-meta">
+                  <span>Web Application</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Live on Render</span>
+                </p>
+
+                <h3 class="project-title">To-Do App</h3>
+
+                <p class="project-description">
+                  A live task-management web application built to organize daily
+                  to-dos and keep track of activities in a clean interface.
+                </p>
+
+                <div class="project-actions">
+                  <a
+                    href="https://todo-app-mdll.onrender.com/"
+                    class="btn btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Live App
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
